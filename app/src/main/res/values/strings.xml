@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ETHARYX LSM</string>
+    <string name="welcome_title">ETHARYX LSM</string>
+    <string name="welcome_open_source">Open Source</string>
+    <string name="welcome_slogan">El conocimiento no debería tener barreras.</string>
+    <string name="welcome_values">Dar. Aportar. Contribuir. Incluir.</string>
+    <string name="welcome_preview_notice">Versión preliminar. El contenido de aprendizaje se incorporará en fases posteriores.</string>
+</resources>

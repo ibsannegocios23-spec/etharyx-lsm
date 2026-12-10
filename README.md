@@ -4,9 +4,11 @@
 
 ETHARYX LSM es un proyecto **Open Source** para facilitar el aprendizaje **gratuito y progresivo** de la **Lengua de Señas Mexicana (LSM)**.
 
-Fundado el 10 de diciembre de 2026 por **Ibsan**.
+Fundado el 10 de diciembre de 2026 por **Ibsan Hernandez Martinez**.
 
-> **Estado:** fase fundacional. Todavía no existe una aplicación utilizable. Consulta la [hoja de ruta](docs/ROADMAP.md).
+**Colaborador de IA:** Zenthrix.
+
+> **Estado: `0.1.0-alpha` experimental.** La app Android compila y su primera ejecución se confirmó en un teléfono físico. Esta versión incluye una pantalla de bienvenida provisional. La validación del contenido educativo con participación de la comunidad sorda forma parte de la siguiente fase. Consulta la [hoja de ruta](docs/ROADMAP.md).
 
 ## Filosofía
 
@@ -49,7 +51,7 @@ Lee el [manifiesto del proyecto](docs/MANIFESTO.md) para conocer el propósito, 
 
 - [`docs/MANIFESTO.md`](docs/MANIFESTO.md): propósito y principios.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): arquitectura técnica propuesta.
-- [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md): entorno de desarrollo con Toolbox.
+- [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md): entorno de desarrollo con Toolbox y comandos de compilación.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): hoja de ruta y decisiones pendientes.
 - [`AGENTS.md`](AGENTS.md): reglas para agentes de IA y asistentes de código.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): cómo colaborar.

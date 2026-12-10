@@ -38,7 +38,7 @@ No introduzcas tecnologías, frameworks o servicios fuera de este stack sin apro
 
 ### Entorno de desarrollo
 
-- La compilación y las herramientas del proyecto se usan dentro de un **contenedor Toolbox** (`etharyx-lsm`) sobre Fedora 45 Silverblue. Ver `docs/DEVELOPMENT.md`.
+- La compilación y las herramientas del proyecto se usan dentro de un **contenedor Toolbox** (`etharyx-lsm-dev`) sobre Fedora 45 Silverblue. Ver `docs/DEVELOPMENT.md`.
 - **No** instales dependencias desde Flatpak para el desarrollo.
 - **No** modifiques el sistema anfitrión. Java y ADB no están en el host y se instalarán solo dentro de Toolbox, con autorización.
 - OpenCode se ejecuta dentro de un runtime **Flatpak** (`ai.opencode.opencode`). Desde ese runtime no se ven con fiabilidad las herramientas del host ni del contenedor. Los diagnósticos hechos desde allí son parciales y deben indicarse como tales.

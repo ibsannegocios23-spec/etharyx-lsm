@@ -54,8 +54,8 @@ Antes de contribuir, lee:
 - Nombres de código en inglés o español de forma consistente dentro del módulo; textos de interfaz siempre en español de México.
 - Respeta las reglas de dependencia entre paquetes: `ui` → `domain` ← `data`. `domain` no importa Android.
 - No introduzcas dependencias sin justificarlas en el PR. Hilt y la modularización avanzada están pospuestos.
-- Ejecuta ktlint antes de abrir el PR (una vez que esté configurado).
-- Compila y prueba dentro del contenedor Toolbox `etharyx-lsm`. Ver [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
+- Ejecuta `./gradlew :app:ktlintCheck` y `./gradlew :app:testDebugUnitTest` antes de abrir el PR.
+- Compila y prueba dentro del contenedor Toolbox `etharyx-lsm-dev`. Ver [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
 - No instales herramientas desde Flatpak ni modifiques el sistema anfitrión para contribuir.
 
 ## Pruebas en dispositivo físico

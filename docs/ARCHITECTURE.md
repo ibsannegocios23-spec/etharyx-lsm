@@ -105,30 +105,74 @@ Cada elemento debe incluir:
 
 ## 7. Configuración de compilación
 
-Configuración prevista para la Misión 002-B:
+Configuración generada en la Misión 002-B (**sin compilar aún**):
 
 - `settings.gradle.kts` con un único `include(":app")`.
-- `build.gradle.kts` de la raíz y de `app`, ambos en Kotlin DSL.
+- `build.gradle.kts` de la raíz, con plugins declarados y sin aplicar, y `app/build.gradle.kts`.
 - `gradle/libs.versions.toml` como catálogo central de versiones.
 - `gradle.properties` con valores no sensibles únicamente.
-- Gradle Wrapper versionado (`gradlew`, `gradle/wrapper/`).
+- `gradle/wrapper/gradle-wrapper.properties` con la versión y el checksum de Gradle 9.6.0. El wrapper binario (`gradlew`, `gradle-wrapper.jar`) se genera dentro de Toolbox (ver `docs/DEVELOPMENT.md`).
 - **Sin `build-logic` ni convention plugins** en esta fase.
 - Identificador de aplicación (`applicationId` y `namespace`): `mx.etharyx.lsm`.
+- Kotlin integrado en AGP 9. No se aplica `org.jetbrains.kotlin.android`.
 - Compilación y pruebas dentro del contenedor Toolbox (ver `docs/DEVELOPMENT.md`).
+
+Estructura de código generada:
+
+```
+app/src/main/java/mx/etharyx/lsm/
+├── MainActivity.kt          Punto de entrada (ComponentActivity + Compose)
+├── ui/theme/Theme.kt        Tema Material 3 (color dinámico en Android 12+)
+├── ui/welcome/WelcomeScreen.kt  Pantalla provisional de bienvenida
+└── domain/EstadoValidacion.kt   Estado de validación y regla de mostrabilidad
+                                 (el paquete data/ se creará con el primer repositorio)
+app/src/test/java/mx/etharyx/lsm/domain/EstadoValidacionTest.kt   Prueba unitaria
+app/src/main/res/          Textos en español de México, tema y localeConfig es-MX
+```
 
 Parámetros de SDK:
 
 | Parámetro | Valor | Estado |
 |---|---|---|
-| `minSdk` | **26** | Ratificado por el fundador. |
-| `compileSdk` | — | **Pendiente de verificación** de los requisitos vigentes de Google Play y de Android en la fecha de compilación. |
-| `targetSdk` | — | **Pendiente de verificación** con la política vigente de Google Play en la fecha de publicación. |
+| `minSdk` | **26** | Ratificado. |
+| `compileSdk` | **36** | Ratificado. AGP 9.5 soporta hasta API 37. |
+| `targetSdk` | **36** | Ratificado. Revisar con la política vigente de Google Play antes de publicar. |
 
-No se fija `compileSdk` ni `targetSdk` en esta documentación. Deben confirmarse con la documentación oficial de Android y Google Play antes de la Misión 002.
+Matriz de versiones aprobada en la Misión 003-B.1. Los requisitos de AAR se contrastaron con documentación oficial y metadatos de Google Maven; **la compatibilidad del grafo completo y del build sigue pendiente de validación en Toolbox**.
+
+| Componente | Versión | Fuente de verificación |
+|---|---|---|
+| AGP | 9.5.3 | Release notes de AGP; Google Maven |
+| Gradle | 9.6.0 | Matriz de AGP 9.5 (mínimo y por defecto); `services.gradle.org` |
+| Kotlin Gradle Plugin | 2.2.10 | Guía de Kotlin integrado en AGP 9.0–9.5 |
+| Plugin Compose | 2.2.10 | Gradle Plugin Portal, misma versión que KGP |
+| Compose BOM | **2026.06.01** | Google Maven: asigna Compose 1.11.4 y Material 3 1.4.0; pendiente validar el grafo resuelto |
+| activity-compose | **1.12.4** | Google Maven; AAR requiere `minCompileSdk=36` |
+| AndroidX Core | **Sin pin directo** | El laboratorio resolvió Core 1.19.0, incompatible con API 36. Se verificará la versión transitiva después del cambio; Core 1.17.0 tiene `minCompileSdk=36` |
+| ktlint (plugin) | 15.0.1 | Gradle Plugin Portal |
+| JUnit | 4.13.2 | Maven Central |
+
+### Matriz de compatibilidad y validación (003-B.1)
+
+| Par | Estado | Evidencia |
+|---|---|---|
+| AGP 9.5.3 ↔ Gradle 9.6.0 | **Compatible** | Gradle 9.6.0 es el mínimo y el valor por defecto de AGP 9.5 |
+| AGP 9.5.3 ↔ JDK 21 | **Compatible** | AGP 9.5 exige JDK 17 como mínimo |
+| AGP 9.5.3 ↔ Kotlin 2.2.10 | **Compatible** | AGP 9.0–9.5 integra KGP 2.2.10 como versión por defecto y mínima |
+| Kotlin 2.2.10 ↔ plugin Compose 2.2.10 | **Compatible** | Ambos en la misma versión. El plugin de Compose exige versión exacta de Kotlin |
+| Compose BOM 2026.06.01 ↔ Compose 1.11.4 / Material 3 1.4.0 | **Metadatos consultados; build pendiente** | El BOM oficial asigna esas versiones. Los AAR inspeccionados requieren API 34–35, por debajo de `compileSdk=36`; falta validar todas las transitivas y ejecutar el build |
+| activity-compose 1.12.4 ↔ `compileSdk=36` | **Metadatos consultados; build pendiente** | Sus AAR requieren `minCompileSdk=36`; falta validar el grafo completo |
+| AndroidX Core 1.19.0 ↔ `compileSdk=36` | **Incompatible confirmada en laboratorio** | El AAR requiere `minCompileSdk=37`. No se añade un pin directo en 003-B.1 |
+| AndroidX Core transitivo tras actualizar BOM y Activity Compose | **Pendiente de validación** | Revisar con `dependencyInsight`; Core 1.17.0 requiere API 36 si fuera necesario definir un límite posteriormente |
+| AGP 9.5.3 ↔ ktlint plugin 15.0.1 | **Operativo** | Las tareas de ktlint existen y `ktlintCheck` se ejecutó. Quedan seis infracciones de estilo (003-A) |
+| ktlint ↔ Compose | **Configurado** | `.editorconfig` define `ktlint_function_naming_ignore_when_annotated_with = Composable`, la propiedad documentada por ktlint desde 1.0.1 |
+| JDK 21 ↔ Gradle 9.6.0 | **Compatible** | Gradle 9.6.0 soporta JDK 21 |
+
+La Misión 003-B.1 reduce el BOM y Activity Compose para mantener API 36. No se declaran resueltos los requisitos transitivos ni la compilación hasta obtener resultados reales de Toolbox. No cambiar Kotlin, AGP, Gradle ni los niveles de SDK para corregir estos errores.
 
 ## 8. Calidad y pruebas
 
-- **Análisis estático:** **ktlint** (propuesto). Se ejecuta localmente y en revisión de PR.
+- **Análisis estático:** **ktlint** mediante el plugin `org.jlleitschuh.gradle.ktlint`, tarea `./gradlew :app:ktlintCheck`. Reglas en `.editorconfig` (estilo `ktlint_official`). **Riesgo abierto:** el plugin no se ha probado con Kotlin integrado de AGP 9; verificar en la primera ejecución.
 - **Pruebas unitarias** de `domain` y `data` en JVM (JUnit).
 - **Pruebas de UI** con Compose UI Test para flujos críticos (primer uso, avance de lección).
 - **Prioridad de pruebas en dispositivo Android físico.** Emulador solo como apoyo. Las pruebas de TalkBack, escalado de fuente, rendimiento y orientación se hacen en un teléfono real.
@@ -157,10 +201,11 @@ Se pospone deliberadamente para no sobrecargar la fase inicial:
 | A2 | Inyección de dependencias | **Pospuesta** | Sin Hilt en fase inicial |
 | A3 | Formato del contenido | Propuesta | JSON versionado en `assets/`, pendiente de confirmar |
 | A4 | minSdk | **Ratificada** | 26 |
-| A5 | compileSdk / targetSdk | **Pendiente de verificación** | Confirmar con requisitos vigentes de Google Play |
-| A6 | Análisis estático | Propuesta | ktlint |
+| A5 | compileSdk / targetSdk | **Ratificadas** | 36. Revisar política de Google Play antes de publicar |
+| A6 | Análisis estático | **Ratificada** | ktlint 15.0.1 (plugin Gradle) |
 | A7 | Backend | Integración futura | Firebase solo con autorización y plan gratuito |
 | A8 | Convention plugins y modularización | **Pospuestas** | Evaluar cuando el proyecto crezca |
 | A9 | Identificador de aplicación | **Ratificado** | `mx.etharyx.lsm` |
 | A10 | Licencia del código | **Ratificada** | Apache License 2.0 |
-| A11 | Entorno de compilación | **Ratificado** | Contenedor Toolbox `etharyx-lsm` sobre Fedora 45 Silverblue |
+| A11 | Entorno de compilación | **Ratificado** | Contenedor Toolbox `etharyx-lsm-dev` sobre Fedora 45 Silverblue |
+| A12 | Matriz AndroidX compatible con `compileSdk=36` | **Aprobada; pendiente de validación** | Compose BOM 2026.06.01 y Activity Compose 1.12.4; no fijar AndroidX Core directamente. Ver 003-B.1 y `docs/ROADMAP.md` |
