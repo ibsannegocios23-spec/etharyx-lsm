@@ -45,6 +45,49 @@ Antes de contribuir, lee:
 
 > Nota: por ahora, los cambios no se publican ni se integran sin autorización del fundador.
 
+### Comandos de Git para contribuir
+
+Crea un fork de [ETHARYX LSM](https://github.com/ibsannegocios23-spec/etharyx-lsm).
+Sustituye `TU_USUARIO` por tu usuario de GitHub. `origin` es tu fork y
+`upstream` es el repositorio oficial.
+
+```bash
+git clone https://github.com/TU_USUARIO/etharyx-lsm.git
+cd etharyx-lsm
+git remote add upstream https://github.com/ibsannegocios23-spec/etharyx-lsm.git
+git fetch upstream --tags
+git switch --no-track -c feat/nombre-corto upstream/main
+```
+
+Después de editar, revisa los cambios y valida dentro de `etharyx-lsm-dev`.
+
+```bash
+git status --short
+git diff
+./gradlew :app:assembleDebug :app:testDebugUnitTest :app:ktlintCheck
+```
+
+Sustituye `RUTA_DEL_ARCHIVO` por los archivos del cambio. Revisa lo que vas a incluir antes de registrar el commit.
+
+```bash
+git add -- RUTA_DEL_ARCHIVO
+git diff --cached --check
+git diff --cached
+git commit -m "feat: describe el cambio"
+git push -u origin HEAD
+```
+
+Abre un pull request hacia `ibsannegocios23-spec/etharyx-lsm:main`. Describe qué cambió y cómo lo probaste.
+
+### Identificar la versión que estás probando
+
+`v0.1.0-alpha` identifica la primera prerelease de código fuente. `58a1a53` identifica el prototipo de cuatro pantallas que se probó en un teléfono Android.
+
+```bash
+git show --stat v0.1.0-alpha
+git show --stat 58a1a53
+```
+
 ## Estándares de código
 
 - Kotlin idiomático y Jetpack Compose con Material Design 3.
